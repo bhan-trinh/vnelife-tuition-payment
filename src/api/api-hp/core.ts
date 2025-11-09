@@ -31,15 +31,32 @@ export const fetchReceiptById = async (id: string) => {
   return data;
 };
 
-export const fetchAllReceiptsByUserId = async () => {
+export const fetchReceiptByBillId = async (id: string) => {
   const token = await getData('token');
-  const response = await fetch(ROUTES.GET_ALL_RECEIPT_BY_USER_ID, {
-    method: "GET",
+  const response = await fetch(ROUTES.GET_RECEIPT_BY_BILL_ID + id, {
+    method: 'GET',
     headers: {
       "Authorization": "Bearer " + token,
     },
   });
   const data = await response.json();
+  return data;
+};
+
+export const fetchAllReceiptsByUserId = async () => {
+  const token = await getData('token');
+  try {
+    const response = await fetch(ROUTES.GET_ALL_RECEIPT_BY_USER_ID, {
+    method: "GET",
+    headers: {
+      "Authorization": "Bearer " + token,
+    },
+  });
+  var data = await response.json();
+} catch (err) {
+    console.log(`Fetch all receipts by user ID failed: ${err}`)
+    return []
+  }
   return data;
 }
 
