@@ -1,0 +1,48 @@
+import React, {memo} from 'react';
+import {RootStackParamList} from '@src/navigation/types';
+import {ROUTER_ROOT} from '@src/navigation/routers';
+import {StatusBar} from 'react-native';
+import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import {BottomTabBar} from '../BottomTabBar';
+import TransactionScreen from '@src/screens/transaction';
+import LookUpScreen from '@src/screens/lookup';
+import ReceiptScreen from '@src/screens/receipt';
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+
+const RootStack = () => {
+  return (
+    <>
+      <StatusBar
+        barStyle={'dark-content'}
+        translucent
+        backgroundColor={'transparent'}
+      />
+      <Stack.Navigator
+        screenOptions={{
+          animation: 'default',
+          headerShown: false,
+          headerStyle: {
+            backgroundColor: 'transparent',
+          },
+          gestureEnabled: false,
+        }}>
+        <Stack.Screen name={ROUTER_ROOT.BOTTOM_TABS} component={BottomTabBar} />
+        <Stack.Screen
+          name={ROUTER_ROOT.TRANSACTION_SCREEN}
+          component={TransactionScreen}
+        />
+        <Stack.Screen
+          name={ROUTER_ROOT.LOOKUP_SCREEN}
+          component={LookUpScreen}
+        />
+        <Stack.Screen
+          name={ROUTER_ROOT.RECEIPT_SCREEN}
+          component={ReceiptScreen}
+        />
+      </Stack.Navigator>
+    </>
+  );
+};
+
+export default memo(RootStack);
